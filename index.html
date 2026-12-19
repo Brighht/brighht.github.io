@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bright Andoh | Computer Engineering</title>
+  <meta
+    name="description"
+    content="Bright Andoh’s engineering portfolio. Robotics, digital design, computer vision and CAD at the University of Alabama."
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <header id="top">
+    <a class="brand" href="#top" aria-label="Bright Andoh home">BA<i></i></a>
+    <nav>
+      <a href="#work">Projects</a><a href="#experience">Experience</a
+      ><a href="#about">About</a>
+    </nav>
+    <a class="cta" href="#contact"
+      ><svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+      >
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m3 6 9 7 9-7" /></svg
+      >Get in touch</a
+    >
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <div class="availability"><i></i>Open to summer 2027 internships</div>
+        <h1>Bright Andoh<span>.</span></h1>
+        <p class="intro">
+          I’m a computer engineering student at the University of Alabama. I
+          build robots, write embedded software, and design digital circuits.
+        </p>
+        <div class="actions">
+          <a href="#work" class="cta">View projects</a
+          ><a href="https://github.com/Brighht" class="cta outline"
+            ><svg
+              width="19"
+              height="19"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
+              <path
+                d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.55.74.55 1.49v2.31c0 .21.15.46.55.38A8 8 0 0 0 8 0"
+              /></svg
+            >GitHub</a
+          >
+        </div>
+      </div>
+      <figure>
+        <img
+          src="car.webp"
+          width="1536"
+          height="1024"
+          style="height: auto"
+          alt="Concept sketch of an Ackermann steering chassis with exposed electronics"
+        />
+        <figcaption>Ackermann Lab / Concept sketch</figcaption>
+      </figure>
+    </div>
+    <section id="work">
+      <div class="row">
+        <h2>Selected projects</h2>
+        <div class="filters" aria-label="Filter projects"></div>
+      </div>
+      <div class="grid"></div>
+    </section>
+    <section class="split" id="experience">
+      <h2>Experience</h2>
+      <div>
+        <div class="job">
+          <h3>Alabama Astrobotics</h3>
+          <div class="meta">Software team · Aug 2024 – Aug 2026</div>
+          <p>
+            I worked on real-time C++ software for autonomous navigation and
+            modified a script to review LiDAR point clouds for training data.
+          </p>
+        </div>
+        <div class="job">
+          <h3>University of Alabama Housing</h3>
+          <div class="meta">Residential Advisor · Jul 2025 – Present</div>
+          <p>
+            I help residents resolve conflicts, respond to emergencies, and
+            coordinate with housing staff on safety concerns.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="split" id="about">
+      <h2>About me</h2>
+      <div class="bio">
+        <p>
+          My favorite part of engineering is tracing a decision in code all the
+          way to a physical result. On my Ackermann car, that starts with a
+          simple question. How do I get a steering angle from a C++ program to
+          the wheels?
+        </p>
+        <p>
+          I’m especially interested in medical robotics. I’m learning Fusion to
+          understand how the parts around a sensor or motor fit together.
+        </p>
+        <div class="meta">
+          B.S. Computer Engineering · University of Alabama · Expected May 2028
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <h2>Get in touch</h2>
+    <div class="actions">
+      <a class="cta" href="https://github.com/Brighht">GitHub profile</a
+      ><a href="#top">Back to top</a>
+    </div>
+  </footer>
+  <dialog aria-labelledby="title">
+    <div class="row" style="flex-direction: row; align-items: center">
+      <span class="meta"></span
+      ><button aria-label="Close details" class="close">×</button>
+    </div>
+    <h2 id="title"></h2>
+    <div id="details"></div>
+  </dialog>
+  <script src="projects.js"></script>
+</html>
