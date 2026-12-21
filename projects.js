@@ -27,9 +27,9 @@ const projects = [
     "Ackermann Lab",
     "C++ · Arduino · CMake",
     "#22272c",
-    "A serial command interface for a small steering platform.",
-    "I wrote C++ code to limit speed to −1 through 1 and steering to ±25°, then encode both values in a newline-terminated command. The Arduino sketch reads one line at a time and separates the fields.",
-    "The desktop test checks a serialized command. Verifying the parser on the board and moving the wheels are the next steps.",
+    "An Ackermann steering platform with verified Arduino and I²C motor control.",
+    "I wrote C++ code to constrain and serialize vehicle commands, then developed an Arduino motor-control sketch that communicates with the four-channel encoder motor driver over I²C. The sketch uses reusable register writes, startup checks and bounded stop-command retries.",
+    "On December 21, 2026, the vehicle completed a one-second forward movement and stopped using the custom Arduino sketch. Raspberry Pi integration, steering calibration, and obstacle detection are next. The stop-command retry logic has not yet been validated under communication failure.",
     "ackermann-lab-",
   ],
   [
@@ -85,7 +85,7 @@ function show(i) {
     first +
     "</p>" +
     (i === 0
-      ? `<div class="demo"><strong>Command simulator</strong><label>Speed<input type="range" min="-1" max="1" step=".01" value=".75"></label><label>Steering (°)<input type="range" min="-25" max="25" step=".5" value="-12.5"></label><code aria-live="polite"></code></div>`
+      ? `<section class="prototype-demo" aria-label="Physical prototype test"><div class="meta">December 21, 2026 · Hardware test</div><h3>First independent motor-control test</h3><video controls playsinline preload="metadata" aria-label="Ackermann prototype motor-control demonstration"><source src="ackermann-motor-test.mp4" type="video/mp4">Your browser does not support video playback.</video><p>Actual prototype footage: forward movement followed by a stop.</p></section><div class="demo"><strong>Command simulator</strong><label>Speed<input type="range" min="-1" max="1" step=".01" value=".75"></label><label>Steering (°)<input type="range" min="-25" max="25" step=".5" value="-12.5"></label><code aria-live="polite"></code></div>`
       : "") +
     "<p>" +
     last +
@@ -106,6 +106,7 @@ function show(i) {
   modal.showModal();
 }
 $(".close").onclick = () => modal.close();
+modal.addEventListener("close", () => modal.querySelector("video")?.pause());
 modal.onclick = (e) => {
   if (e.target === modal && !modal.matches(":hover")) modal.close();
 };

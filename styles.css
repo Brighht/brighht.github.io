@@ -441,3 +441,22 @@ body:has(dialog[open]) {
     transition: none !important;
   }
 }
+
+.prototype-demo {
+  border: 1px solid #dedfdb;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 18px 0;
+}
+.prototype-demo h3 { margin: 6px 0 12px; font-size: 21px; }
+.prototype-demo video {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  max-height: 52vh;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: #202122;
+  object-fit: contain;
+}
+.prototype-demo p { font-size: 14px; margin: 12px 0 0; }
