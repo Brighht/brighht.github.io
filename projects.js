@@ -27,9 +27,9 @@ const projects = [
     "Ackermann Lab",
     "C++ · Arduino · CMake",
     "#22272c",
-    "An Ackermann steering platform with verified Arduino and I²C motor control.",
+    "A physical Ackermann platform with independently demonstrated drive motor and PWM steering control.",
     "I wrote C++ code to constrain and serialize vehicle commands, then developed an Arduino motor-control sketch that communicates with the four-channel encoder motor driver over I²C. The sketch uses reusable register writes, startup checks and bounded stop-command retries.",
-    "On December 21, 2026, the vehicle completed a one-second forward movement and stopped using the custom Arduino sketch. Raspberry Pi integration, steering calibration, and obstacle detection are next. The stop-command retry logic has not yet been validated under communication failure.",
+    "On December 21, the vehicle moved forward and stopped after approximately one second. On December 23, I demonstrated independent steering actuation using serial commands and an external UBEC, measured at 6.07–6.08 V with no load. Steering calibration, wiring/current validation, combined driving and steering, Raspberry Pi integration, and obstacle detection remain pending.",
     "ackermann-lab-",
   ],
   [
@@ -85,7 +85,7 @@ function show(i) {
     first +
     "</p>" +
     (i === 0
-      ? `<section class="prototype-demo" aria-label="Physical prototype test"><div class="meta">December 21, 2026 · Hardware test</div><h3>First independent motor-control test</h3><video controls playsinline preload="metadata" aria-label="Ackermann prototype motor-control demonstration"><source src="ackermann-motor-test.mp4" type="video/mp4">Your browser does not support video playback.</video><p>Actual prototype footage: forward movement followed by a stop.</p></section><div class="demo"><strong>Command simulator</strong><label>Speed<input type="range" min="-1" max="1" step=".01" value=".75"></label><label>Steering (°)<input type="range" min="-25" max="25" step=".5" value="-12.5"></label><code aria-live="polite"></code></div>`
+      ? `<section class="prototype-demo steering-demo" aria-label="Physical steering test"><div class="meta">December 23, 2026 · Hardware test</div><h3>First independent steering test</h3><video controls playsinline preload="metadata" poster="ackermann-steering-side.jpg" aria-label="Ackermann prototype steering demonstration"><source src="ackermann-steering-test.mp4" type="video/mp4">Your browser does not support video playback.</video><p>Actual prototype footage: Arduino serial-controlled steering. The UBEC measured 6.07–6.08 V with no load; mechanical calibration and power wiring validation are ongoing.</p><div class="prototype-gallery"><a href="ackermann-steering-side.jpg" target="_blank" rel="noopener"><img src="ackermann-steering-side.jpg" alt="Side view of the assembled Ackermann prototype" loading="lazy"></a><a href="ackermann-steering-front.jpg" target="_blank" rel="noopener"><img src="ackermann-steering-front.jpg" alt="Front view of the steering linkage and wheels" loading="lazy"></a><a href="ackermann-steering-power.jpg" target="_blank" rel="noopener"><img src="ackermann-steering-power.jpg" alt="UBEC and motor driver on the electronics test bench" loading="lazy"></a></div></section><section class="prototype-demo" aria-label="Physical prototype test"><div class="meta">December 21, 2026 · Hardware test</div><h3>First independent motor-control test</h3><video controls playsinline preload="metadata" aria-label="Ackermann prototype motor-control demonstration"><source src="ackermann-motor-test.mp4" type="video/mp4">Your browser does not support video playback.</video><p>Actual prototype footage: forward movement followed by a stop.</p></section><div class="demo"><strong>Command simulator</strong><label>Speed<input type="range" min="-1" max="1" step=".01" value=".75"></label><label>Steering (°)<input type="range" min="-25" max="25" step=".5" value="-12.5"></label><code aria-live="polite"></code></div>`
       : "") +
     "<p>" +
     last +
@@ -106,7 +106,7 @@ function show(i) {
   modal.showModal();
 }
 $(".close").onclick = () => modal.close();
-modal.addEventListener("close", () => modal.querySelector("video")?.pause());
+modal.addEventListener("close", () => modal.querySelectorAll("video").forEach(video => video.pause()));
 modal.onclick = (e) => {
   if (e.target === modal && !modal.matches(":hover")) modal.close();
 };
